@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Élec Durand (exemple), Électricien à Nantes (maquette)</title>
+<meta name="description" content="Élec Durand (exemple), Électricien à Nantes. Devis gratuit, intervention rapide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F4F3; --ink:#15202B; --muted:#55626D; --rule:#CBD3D8;
+    --accent:#E3B007; --on-accent:#15202B;
+    --measure:68ch;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;
+       background:var(--paper);color:var(--ink);font-size:1.0625rem;line-height:1.55}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+  /* Bandeau maquette */
+  .maquette{background:var(--ink);color:#fff;font-size:.875rem;padding:.55rem 0;text-align:center}
+  .maquette strong{font-weight:700}
+
+  /* En-tête */
+  header.top{border-bottom:1px solid var(--rule)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+  .marque{font-weight:800;font-variation-settings:"wdth" 112;font-size:1.05rem;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:700;text-decoration:none;
+       border:2px solid var(--ink);padding:.65rem 1.1rem;border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+  .btn-plein{background:var(--ink);color:#fff}
+  .btn:hover{background:var(--ink);color:#fff}
+
+  /* Le camion : la signature du site */
+  .camion{background:var(--accent);color:var(--on-accent);position:relative;overflow:hidden}
+  .camion::after{content:"";position:absolute;left:0;right:0;bottom:2.2rem;height:6px;background:var(--on-accent);opacity:.9}
+  .camion .wrap{padding:clamp(3rem,8vw,6.5rem) 0 clamp(4.5rem,9vw,7.5rem)}
+  .camion h1{font-weight:900;font-variation-settings:"wdth" 125;line-height:.95;
+             font-size:clamp(2.4rem,6.5vw,5.2rem);letter-spacing:-.01em;max-width:16ch}
+  .camion .metier{font-variation-settings:"wdth" 75;font-weight:600;font-size:clamp(1.2rem,2.6vw,1.75rem);margin-top:.9rem}
+  .camion .tel{display:inline-block;font-weight:900;font-variation-settings:"wdth" 62;text-decoration:none;
+               font-size:clamp(2.3rem,11vw,8.5rem);line-height:1;margin-top:1.6rem;letter-spacing:.01em;white-space:nowrap}
+  .camion .tel:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+  .camion .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+  .camion .btn{border-color:var(--on-accent);color:var(--on-accent)}
+  .camion .btn:hover,.camion .btn-plein{background:var(--on-accent);color:var(--accent)}
+
+  section{padding:clamp(3rem,7vw,5.5rem) 0;border-bottom:1px solid var(--rule)}
+  h2{font-weight:800;font-variation-settings:"wdth" 110;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.1;margin-bottom:1.5rem}
+  .intro{color:var(--muted);max-width:var(--measure);margin-bottom:2rem}
+
+  /* Services : une liste réglée, pas des cartes */
+  .services{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:3rem}
+  .services li{border-top:2px solid var(--ink);padding:1.1rem 0 1.6rem}
+  .services h3{font-weight:700;font-size:1.2rem;font-variation-settings:"wdth" 100}
+  .services p{color:var(--muted);margin-top:.35rem;max-width:52ch}
+
+  /* Zone */
+  .zone{font-variation-settings:"wdth" 80;font-weight:600;font-size:clamp(1.25rem,2.6vw,1.9rem);line-height:1.35;max-width:40ch}
+
+  /* Déroulé : une vraie séquence */
+  .etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2rem}
+  .etapes li{counter-increment:e}
+  .etapes li::before{content:counter(e);display:block;font-weight:900;font-variation-settings:"wdth" 62;
+                     font-size:3.4rem;line-height:1;color:var(--accent);-webkit-text-stroke:1px var(--ink)}
+  .etapes h3{font-weight:700;font-size:1.15rem;margin-top:.4rem}
+  .etapes p{color:var(--muted);margin-top:.3rem}
+
+  /* Devis */
+  .devis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:3rem;align-items:start}
+  form{display:grid;gap:1rem}
+  label{font-weight:600;font-size:.95rem;display:grid;gap:.35rem}
+  input,textarea,select{font:inherit;padding:.75rem .85rem;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+  textarea{min-height:8rem;resize:vertical}
+  .note{color:var(--muted);font-size:.9rem}
+
+  footer{padding:2.5rem 0 6rem;color:var(--muted);font-size:.95rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
+  footer strong{color:var(--ink)}
+
+  /* Bouton d'appel fixe sur mobile */
+  .appel-mobile{position:fixed;left:1rem;right:1rem;bottom:1rem;display:none;justify-content:center;
+                background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:1rem;border-radius:6px;
+                box-shadow:0 6px 18px rgba(21,32,43,.25)}
+  @media (max-width:640px){
+    .appel-mobile{display:flex}
+    header.top .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="maquette" role="note">
+  <span class="wrap"><strong>Maquette</strong> proposée par Othmane Zenzamy à Élec Durand (exemple). Ce n'est pas le site officiel de l'entreprise.</span>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#">Élec Durand (exemple)</a>
+    <a class="btn btn-plein" href="tel:+33200000003">Appeler le 02 00 00 00 03</a>
+  </div>
+</header>
+
+<main>
+  <div class="camion">
+    <div class="wrap">
+      <h1>Élec Durand (exemple)</h1>
+      <p class="metier">Électricien à Nantes et alentours</p>
+      <a class="tel" href="tel:+33200000003" aria-label="Appeler le 02 00 00 00 03">02 00 00 00 03</a>
+      <div class="actions">
+        <a class="btn btn-plein" href="#devis">Demander un devis gratuit</a>
+        <a class="btn" href="#services">Voir les prestations</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Nos prestations</h2>
+      <p class="intro">Mise aux normes, dépannage et installation électrique, réalisés dans le respect des règles de sécurité.</p>
+      <ul class="services">
+        <li><h3>Dépannage électrique</h3><p>Coupure, disjoncteur qui saute, prise ou éclairage en panne.</p></li>
+        <li><h3>Mise aux normes</h3><p>Tableau électrique, mise à la terre, mise en sécurité avant vente ou location.</p></li>
+        <li><h3>Rénovation électrique</h3><p>Reprise complète ou partielle de l&#x27;installation d&#x27;un logement.</p></li>
+        <li><h3>Éclairage</h3><p>Pose de luminaires, spots, éclairage extérieur et détecteurs.</p></li>
+        <li><h3>Bornes de recharge</h3><p>Installation de bornes pour véhicules électriques à domicile.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="zone">
+    <div class="wrap">
+      <h2>Zone d'intervention</h2>
+      <p class="zone">Nantes, Rezé, Saint-Herblain, Orvault, Carquefou et Vertou.</p>
+    </div>
+  </section>
+
+  <section id="deroule">
+    <div class="wrap">
+      <h2>Comment ça se passe</h2>
+      <ol class="etapes">
+        <li><h3>Vous nous contactez</h3><p>Par téléphone ou avec le formulaire. Expliquez votre besoin en quelques mots.</p></li>
+        <li><h3>Vous recevez un devis</h3><p>Gratuit et détaillé, avant tout début de travaux.</p></li>
+        <li><h3>Nous intervenons</h3><p>À la date convenue, avec un chantier laissé propre.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="devis">
+    <div class="wrap devis">
+      <div>
+        <h2>Demander un devis</h2>
+        <p class="intro">Décrivez votre besoin, nous vous rappelons rapidement. Pour une urgence, appelez directement le <a href="tel:+33200000003">02 00 00 00 03</a>.</p>
+      </div>
+      <form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Ceci est une maquette : le formulaire sera relié à votre boîte email sur le site final.';">
+        <label>Votre nom<input name="nom" autocomplete="name" required></label>
+        <label>Votre téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+        <label>Votre besoin
+          <select name="besoin"><option>Dépannage électrique</option><option>Mise aux normes</option><option>Rénovation électrique</option><option>Éclairage</option><option>Bornes de recharge</option><option>Autre demande</option></select>
+        </label>
+        <label>Détails<textarea name="message" placeholder="Adresse, type de logement, disponibilités…"></textarea></label>
+        <button class="btn btn-plein" type="submit">Envoyer la demande</button>
+        <p class="note" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Élec Durand (exemple)</strong><br>Électricien, Nantes</div>
+    <div><a href="tel:+33200000003">02 00 00 00 03</a><br><a href="mailto:contact@exemple.fr">contact@exemple.fr</a></div>
+    <div>Maquette réalisée par Othmane Zenzamy,<br>développeur web indépendant.</div>
+  </div>
+</footer>
+
+<a class="appel-mobile" href="tel:+33200000003">Appeler le 02 00 00 00 03</a>
+</body>
+</html>
